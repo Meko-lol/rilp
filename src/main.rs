@@ -1,40 +1,15 @@
-use std::net::IpAddr;
+use crate::network::{KnownNetwork, Network, NetworkConnectionType};
+use crate::wlan::Wlan;
 
-pub enum Security {
-    Open,           // no password
-    Owe,            // open encrypted
-    Wep,            // old
-    Wpa,            // outdated
-    Wpa2,           // common
-    Wpa3,           // better common
-    WpaEnterprise,  // wpa with something
-    Wpa2Enterprise, // user + password (certificates, eduroam etc)
-    Wpa3Enterprise, // better Wpa2Enterprise
-}
+mod network;
+mod wlan;
 
-pub enum Band {
-    Ghz2_4,
-    Ghz5,
-    Ghz6,
-}
-
-pub enum Status {
-    Connected,
-    Connecting,
-    Disconnected,
-    Saved,
-    Open,
-    NoInternet,
-}
-
-pub struct Network {
-    pub ssid: String,
-    pub strength: u8,
-    pub version: u8,
-    pub security: Security,
-    pub band: Band,
-    pub status: Status,
-    pub ip_address: Option<IpAddr>,
+#[derive(Debug, Clone)]
+pub struct Program {
+    pub available_networks: Vec<Network>,
+    pub known_networks: Vec<KnownNetwork>,
+    pub wlan: Wlan,
+    pub network_connection_type: NetworkConnectionType,
 }
 
 fn main() {}
