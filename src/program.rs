@@ -1,6 +1,6 @@
-use crate::network::{KnownNetwork, Network, NetworkConnectionType};
+use crate::network::{Band, KnownNetwork, Network, NetworkConnectionType, Security};
 use crate::wlan::Wlan;
-use nmrs::{NetworkManager, WifiSecurity};
+use nmrs::NetworkManager;
 
 #[derive(Debug, Clone)]
 pub struct Program {
@@ -11,15 +11,28 @@ pub struct Program {
 }
 
 impl Program {
-    fn find_networks(&self) -> Vec<Network> {
+    pub async fn find_networks(&mut self) -> nmrs::Result<()> {
         match self.network_connection_type {
             NetworkConnectionType::NetworkManager => {
                 let nm = NetworkManager::new().await?;
                 let networks = nm.list_networks(None).await?;
-                let return_vec: Vec<Network>;
-                for net in &networks {}
-                return return_vec;
+                let mut return_vec = Vec::new();
+                for network in networks {
+                    return_vec.push(Network {
+                        ssid: network.ssid,
+                        strength: network.strength.unwrap_or(0),
+                        security: Security::Wpa2, //todo
+                        band: network.frequency.and_then(Band::from_mhz),
+                        ip_address: vec![], // todo
+                        bssid: network.best_bssid,
+                        hidden: false, // todo
+                    });
+                }
+                self.available_networks = return_vec;
+                Ok(())
             }
+            NetworkConnectionType::Iwd => todo!(),
+            NetworkConnectionType::WpaSupplicant => todo!(),
         }
     }
 }
