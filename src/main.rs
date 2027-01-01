@@ -1,10 +1,9 @@
-use crate::network::NetworkConnectionType;
-use crate::program::Program;
-use crate::wlan::{Wlan, WlanState};
+use crate::program_files::network::NetworkConnectionType;
+use crate::program_files::program::Program;
+use crate::program_files::wlan::{Wlan, WlanState};
 
-mod network;
-mod program;
-mod wlan;
+mod network_connection_type;
+mod program_files;
 
 #[tokio::main]
 async fn main() -> nmrs::Result<()> {

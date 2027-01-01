@@ -1,4 +1,4 @@
-use crate::network::Network;
+use crate::program_files::network::Network;
 
 #[derive(Debug, Clone, Copy, PartialEq)]
 pub enum WlanState {
