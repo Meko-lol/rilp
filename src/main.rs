@@ -19,9 +19,9 @@ async fn main() -> nmrs::Result<()> {
             state: WlanState::Disconnected,
             network: None,
         },
-        network_connection_type: NetworkConnectionType::NetworkManager,
+        network_connection_type: NetworkConnectionType::Iwd,
     };
     program.find_networks().await?;
-    println!("{:?}", program.available_networks);
+    println!("{:#?}", program.available_networks);
     Ok(())
 }
